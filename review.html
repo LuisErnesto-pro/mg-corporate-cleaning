@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leave a Review | M.G Corporate Cleaning Services</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="review-page">
+<header class="site-header">
+  <div class="container nav">
+    <a href="index.html" class="logo" aria-label="M.G Corporate Cleaning Services">
+      <span class="logo-mark">MG</span>
+      <span class="logo-text">M.G Corporate Cleaning<small>Services</small></span>
+    </a>
+    <a href="index.html" class="btn btn-small">Back to site</a>
+  </div>
+</header>
+
+<main class="section section-tint">
+  <div class="container narrow">
+    <div class="section-head">
+      <p class="eyebrow">Your Feedback</p>
+      <h1 class="page-title">How did we do?</h1>
+      <p>Thank you for choosing M.G Corporate Cleaning Services. A few words about your experience mean a lot to our small business.</p>
+    </div>
+    <form id="review-form" class="form" novalidate>
+      <fieldset class="stars-field">
+        <legend>Your rating</legend>
+        <div class="stars">
+          <input type="radio" name="rating" id="s5" value="5"><label for="s5" title="5 stars">★</label>
+          <input type="radio" name="rating" id="s4" value="4"><label for="s4" title="4 stars">★</label>
+          <input type="radio" name="rating" id="s3" value="3"><label for="s3" title="3 stars">★</label>
+          <input type="radio" name="rating" id="s2" value="2"><label for="s2" title="2 stars">★</label>
+          <input type="radio" name="rating" id="s1" value="1"><label for="s1" title="1 star">★</label>
+        </div>
+      </fieldset>
+      <label>Your name<input name="name" required autocomplete="name"></label>
+      <label>Company <span class="opt">(optional)</span><input name="company" autocomplete="organization"></label>
+      <label>Your review<textarea name="text" rows="5" required placeholder="What did you like about our service?"></textarea></label>
+      <label class="check"><input type="checkbox" name="permission"> I'm happy for M.G Corporate Cleaning Services to show my review on their website.</label>
+      <button class="btn btn-lg" type="submit">Submit My Review</button>
+      <p class="form-note" id="review-note" role="status"></p>
+    </form>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container foot">
+    <span>© <span id="year"></span> M.G Corporate Cleaning Services. All rights reserved.</span>
+    <a href="index.html">Back to site</a>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+// Sends the review by email to the business owner (opens the visitor's email app).
+// Replace with a form service (Formspree, Netlify Forms, etc.) for direct delivery.
+const TO_EMAIL = 'info@mgcorporatecleaning.com';
+document.getElementById('review-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, note = document.getElementById('review-note');
+  const rating = f.rating.value;
+  if (!rating || !f.name.value.trim() || !f.text.value.trim()) {
+    note.textContent = 'Please choose a star rating and fill in your name and review.';
+    note.className = 'form-note error';
+    return;
+  }
+  const body = [
+    `Rating: ${rating}/5`, `Name: ${f.name.value}`, `Company: ${f.company.value}`,
+    `OK to publish on website: ${f.permission.checked ? 'YES' : 'NO'}`, '', f.text.value
+  ].join('\n');
+  location.href = `mailto:${TO_EMAIL}?subject=${encodeURIComponent('New review from ' + f.name.value)}&body=${encodeURIComponent(body)}`;
+  note.textContent = 'Thank you! Your email app should open with your review ready to send. Just press send.';
+  note.className = 'form-note';
+});
+</script>
+</body>
+</html>
