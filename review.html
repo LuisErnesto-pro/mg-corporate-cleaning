@@ -6,6 +6,7 @@
   <title>Leave a Review | M.G Corporate Cleaning Services</title>
   <meta name="robots" content="noindex">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="review-page">
@@ -38,9 +39,10 @@
         </div>
       </fieldset>
       <label>Your name<input name="name" required autocomplete="name"></label>
-      <label>Company <span class="opt">(optional)</span><input name="company" autocomplete="organization"></label>
+      <label><span>Company <span class="opt">(optional)</span></span><input name="company" autocomplete="organization"></label>
       <label>Your review<textarea name="text" rows="5" required placeholder="What did you like about our service?"></textarea></label>
       <label class="check"><input type="checkbox" name="permission"> I'm happy for M.G Corporate Cleaning Services to show my review on their website.</label>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
       <button class="btn btn-lg" type="submit">Submit My Review</button>
       <p class="form-note" id="review-note" role="status"></p>
     </form>
@@ -56,25 +58,53 @@
 
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
-// Sends the review by email to the business owner (opens the visitor's email app).
-// Replace with a form service (Formspree, Netlify Forms, etc.) for direct delivery.
+// HOW REVIEWS REACH YOU
+// Submissions are delivered straight to TO_EMAIL through FormSubmit (free, no account).
+// The very first submission sends a one-time "Activate form" email to TO_EMAIL:
+// click it, and every review after that lands in your inbox automatically.
+// If delivery ever fails, the client's email app opens with the review ready to send.
 const TO_EMAIL = 'info@mgcorporatecleaning.com';
-document.getElementById('review-form').addEventListener('submit', e => {
+const form = document.getElementById('review-form');
+form.addEventListener('submit', async e => {
   e.preventDefault();
-  const f = e.target, note = document.getElementById('review-note');
+  const f = e.target, note = document.getElementById('review-note'), btn = f.querySelector('button[type=submit]');
   const rating = f.rating.value;
   if (!rating || !f.name.value.trim() || !f.text.value.trim()) {
     note.textContent = 'Please choose a star rating and fill in your name and review.';
     note.className = 'form-note error';
     return;
   }
-  const body = [
-    `Rating: ${rating}/5`, `Name: ${f.name.value}`, `Company: ${f.company.value}`,
-    `OK to publish on website: ${f.permission.checked ? 'YES' : 'NO'}`, '', f.text.value
-  ].join('\n');
-  location.href = `mailto:${TO_EMAIL}?subject=${encodeURIComponent('New review from ' + f.name.value)}&body=${encodeURIComponent(body)}`;
-  note.textContent = 'Thank you! Your email app should open with your review ready to send. Just press send.';
+  if (f._honey.value) return; // spam bot
+  const data = {
+    Rating: `${rating}/5`,
+    Name: f.name.value.trim(),
+    Company: f.company.value.trim(),
+    'OK to publish on website': f.permission.checked ? 'YES' : 'NO',
+    Review: f.text.value.trim(),
+    _subject: `New ${rating}-star review from ${f.name.value.trim()}`,
+    _template: 'table',
+    _captcha: 'false'
+  };
+  btn.disabled = true;
+  note.textContent = 'Sending your review...';
   note.className = 'form-note';
+  try {
+    const res = await fetch(`https://formsubmit.co/ajax/${TO_EMAIL}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(data)
+    });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || res.status);
+    form.innerHTML = '<p class="form-note" role="status" style="font-size:1.15rem">Thank you! Your review was sent. We really appreciate you taking the time.</p>';
+  } catch (err) {
+    // Fallback: open the client's email app with the review filled in.
+    const body = Object.entries(data).filter(([k]) => !k.startsWith('_')).map(([k, v]) => `${k}: ${v}`).join('\n');
+    location.href = `mailto:${TO_EMAIL}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(body)}`;
+    note.textContent = 'Your email app should open with your review ready. Just press send. Thank you!';
+    note.className = 'form-note';
+    btn.disabled = false;
+  }
 });
 </script>
 </body>
