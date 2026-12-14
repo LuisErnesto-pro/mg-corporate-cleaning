@@ -27,9 +27,11 @@ quoteForm.addEventListener('submit', async e => {
   if (f._honey.value) return; // spam bot
   const data = {
     Name: f.name.value.trim(),
+    Company: f.company.value.trim(),
     Phone: f.phone.value.trim(),
     Email: f.email.value.trim(),
-    'What needs cleaning': f.message.value.trim(),
+    'Facility type': f.facility.value,
+    'Details': f.message.value.trim(),
     _subject: `Free quote request from ${f.name.value.trim()}`,
     _template: 'table',
     _captcha: 'false'
