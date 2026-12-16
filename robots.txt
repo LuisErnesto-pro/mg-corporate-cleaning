@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://luisernesto-pro.github.io/mg-corporate-cleaning/sitemap.xml
