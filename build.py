@@ -413,6 +413,9 @@ HOME = {
                      ("shield", "Disinfection of high-touch points", "Door handles, switches, counters and shared equipment disinfected."),
                      ("move", "Move-in & move-out cleaning", "Offices and suites cleaned top to bottom before you move in or after you move out."),
                      ("calendar", "Custom schedules", "Daily, 3 to 5 times a week, or the plan that fits your building.")],
+        "ask_h": "Also ask us about",
+        "ask": [("floor", "Construction cleaning"), ("spray", "Remodel cleanup"), ("move", "Move-in & move-out cleaning")],
+        "ask_btn": "Ask for a quote",
         "why_eyebrow": "Why Choose MG",
         "why_h": "Professional standards. Personal service.",
         "why": [("Insured for your protection", "General liability and workers' comp coverage on every job."),
@@ -442,6 +445,7 @@ HOME = {
         "faq": [("Do you clean after business hours?", "Yes. We offer both day and night crews, so you can choose what works for your team."),
                 ("Are you licensed and insured?", "Yes. M.G Corporate Cleaning Services is a licensed Arizona LLC with general liability and workers' compensation insurance. We are happy to provide a certificate of insurance."),
                 ("What types of buildings do you clean?", "Offices of every size, government and state-funded offices, medical clinics and warehouses."),
+                ("Do you clean after construction or remodels?", "Yes. Ask us about construction cleaning and remodel cleanup. We remove dust and debris so the space is ready to use, then can keep it clean with regular service."),
                 ("Do you do move-in and move-out cleaning?", "Yes. We clean offices and suites from top to bottom before you move in or after you move out, so the space is ready for the next tenant or your first day."),
                 ("How fast will I get a quote?", "After your free walkthrough, you will receive a written quote within 48 hours."),
                 ("Do you speak Spanish?", "Yes. Our team is bilingual, so you can talk to us in English or Spanish."),
@@ -472,6 +476,9 @@ HOME = {
                      ("shield", "Desinfección de puntos de contacto", "Manijas, apagadores, mostradores y equipo compartido desinfectados."),
                      ("move", "Limpieza de mudanza (entrada y salida)", "Oficinas y locales limpios de arriba a abajo antes de mudarse o después de salir."),
                      ("calendar", "Horarios a su medida", "Diario, de 3 a 5 veces por semana, o el plan que le funcione a su edificio.")],
+        "ask_h": "Pregúntenos también por",
+        "ask": [("floor", "Limpieza de construcción"), ("spray", "Limpieza después de remodelaciones"), ("move", "Limpieza de mudanza")],
+        "ask_btn": "Pedir cotización",
         "why_eyebrow": "Por Qué MG",
         "why_h": "Estándares profesionales. Servicio personal.",
         "why": [("Asegurados para su protección", "Seguro de responsabilidad civil y compensación laboral en cada trabajo."),
@@ -501,6 +508,7 @@ HOME = {
         "faq": [("¿Limpian fuera del horario de trabajo?", "Sí. Tenemos equipos de día y de noche, para que elija lo que mejor le funcione a su equipo."),
                 ("¿Tienen licencia y seguro?", "Sí. M.G Corporate Cleaning Services es una LLC con licencia en Arizona, con seguro de responsabilidad civil y de compensación laboral. Con gusto le enviamos un certificado de seguro."),
                 ("¿Qué tipos de edificios limpian?", "Oficinas de todos los tamaños, oficinas de gobierno y del estado, clínicas médicas y almacenes."),
+                ("¿Limpian después de una construcción o remodelación?", "Sí. Pregúntenos por limpieza de construcción y después de remodelaciones. Quitamos el polvo y los residuos para que el espacio quede listo, y después podemos mantenerlo limpio con servicio regular."),
                 ("¿Hacen limpieza de mudanza?", "Sí. Limpiamos oficinas y locales de arriba a abajo antes de que se mude o después de que salga, para que el espacio quede listo para el siguiente inquilino o para su primer día."),
                 ("¿Qué tan rápido recibo una cotización?", "Después de la visita gratuita, recibirá una cotización por escrito en 48 horas."),
                 ("¿Hablan español?", "Sí. Nuestro equipo es bilingüe, así que puede hablar con nosotros en inglés o en español."),
@@ -538,6 +546,7 @@ def build_home(lang):
     tabs = "".join(show_tab(i, n, lang) for n, i in enumerate(INDUSTRIES))
     panels = "".join(show_panel(i, n, lang, root, h["learn"]) for n, i in enumerate(INDUSTRIES))
     svcs = "".join(f'<article class="card"><span class="ic-wrap">{ic(i)}</span><h3>{a}</h3><p>{b}</p></article>' for i, a, b in h["services"])
+    asks = "".join(f"<li>{ic(i)}{a}</li>" for i, a in h["ask"])
     why = "".join(f'<div class="feature"><h3>{a}</h3><p>{b}</p></div>' for a, b in h["why"])
     steps = "".join(f"<li><span>{n}</span><h3>{a}</h3><p>{b}</p></li>" for n, (a, b) in enumerate(h["steps"], 1))
     buy = "".join(f'<div class="buy-item">{ic(i)}<span><strong>{a}</strong>{b}</span></div>' for i, a, b in h["buy_items"])
@@ -600,6 +609,11 @@ def build_home(lang):
         <h2>{h['svc_h']}</h2>
       </div>
       <div class="grid grid-3">{svcs}</div>
+      <div class="ask-strip">
+        <strong>{h['ask_h']}</strong>
+        <ul>{asks}</ul>
+        <a href="#quote" class="btn btn-small">{h['ask_btn']}</a>
+      </div>
     </div>
   </section>
 

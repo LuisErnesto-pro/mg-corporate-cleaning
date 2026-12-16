@@ -336,3 +336,11 @@ details p{margin-top:10px;color:var(--muted)}
 .hero .container{z-index:2}
 @media(max-width:900px){.hero::before{background:rgba(15,26,56,.88)}}
 @media(prefers-reduced-motion:reduce){.hero-scene,.hero::before{transition:none}}
+
+/* "also ask us about" strip */
+.ask-strip{margin-top:28px;display:flex;align-items:center;flex-wrap:wrap;gap:14px 24px;background:var(--navy);color:#fff;border-radius:var(--radius);padding:20px 26px}
+.ask-strip strong{font-size:1.05rem}
+.ask-strip ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px 22px;flex:1}
+.ask-strip li{display:flex;align-items:center;gap:8px;font-weight:700;color:#e4e8f3}
+.ask-strip li .ic{width:20px;height:20px;color:var(--orange-l)}
+@media(max-width:640px){.ask-strip ul{flex-direction:column}.ask-strip .btn{width:100%}}
