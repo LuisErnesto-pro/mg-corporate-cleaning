@@ -16,6 +16,7 @@ EMAIL = "info@mgcorporatecleaning.com"
 ICONS = (ROOT / "partials/icons.svg").read_text()
 SKYLINE = (ROOT / "partials/skyline.svg").read_text()
 OFFICE_ART = (ROOT / "partials/office-art.svg").read_text()
+SCENES = {n: (ROOT / f"partials/scene-{n}.svg").read_text() for n in ("offices", "government", "medical", "warehouses")}
 
 
 def ic(name):
@@ -38,7 +39,7 @@ T = {
         "form_sub": "Tell us a little about your building. We reply within one business day.",
         "f_name": "Name", "f_company": "Company", "f_phone": "Phone", "f_email": "Email", "opt": "(optional)",
         "f_facility": "Type of facility", "f_choose": "Choose one",
-        "facilities": ["Office", "Government or state-funded office", "Enterprise or corporate site", "Medical clinic", "Warehouse", "Other"],
+        "facilities": ["Office", "Government or state-funded office", "Medical clinic", "Warehouse", "Other"],
         "f_city": "City", "f_msg": "Anything we should know?", "f_msg_ph": "Approximate size, how often, preferred hours...",
         "f_submit": "Request My Free Quote",
         "trust": [("shield", "Fully insured", "General liability & workers' comp"),
@@ -47,7 +48,7 @@ T = {
                   ("clock", "Day & night crews", "Cleaning on your hours")],
         "cta_h": "Let us handle the cleaning. You run the business.",
         "cta_p": "Book a free walkthrough and get a written quote within 48 hours.",
-        "foot_about": "Commercial cleaning for offices, clinics, government offices, enterprise sites and warehouses. Licensed Arizona LLC, fully insured.",
+        "foot_about": "Commercial cleaning for offices, clinics, government offices and warehouses. Licensed Arizona LLC, fully insured.",
         "foot_contact": "Contact", "foot_ind": "Who we serve", "foot_areas": "Areas we serve",
         "luis_role": "Quotes & scheduling", "juliete_role": "Owner",
         "foot_review": "Leave a review",
@@ -74,7 +75,7 @@ T = {
         "form_sub": "Cuéntenos un poco sobre su edificio. Respondemos en un día hábil.",
         "f_name": "Nombre", "f_company": "Empresa", "f_phone": "Teléfono", "f_email": "Correo electrónico", "opt": "(opcional)",
         "f_facility": "Tipo de instalación", "f_choose": "Elija una opción",
-        "facilities": ["Oficina", "Oficina de gobierno o del estado", "Sitio corporativo o empresarial", "Clínica médica", "Almacén", "Otro"],
+        "facilities": ["Oficina", "Oficina de gobierno o del estado", "Clínica médica", "Almacén", "Otro"],
         "f_city": "Ciudad", "f_msg": "¿Algo que debamos saber?", "f_msg_ph": "Tamaño aproximado, frecuencia, horario preferido...",
         "f_submit": "Solicitar Mi Cotización Gratis",
         "trust": [("shield", "Totalmente asegurados", "Responsabilidad civil y compensación laboral"),
@@ -83,7 +84,7 @@ T = {
                   ("clock", "Equipos de día y noche", "Limpiamos en su horario")],
         "cta_h": "Nosotros nos encargamos de la limpieza. Usted, de su negocio.",
         "cta_p": "Agende una visita gratuita y reciba una cotización por escrito en 48 horas.",
-        "foot_about": "Limpieza comercial para oficinas, clínicas, oficinas de gobierno, sitios corporativos y almacenes. LLC con licencia en Arizona, totalmente asegurada.",
+        "foot_about": "Limpieza comercial para oficinas, clínicas, oficinas de gobierno y almacenes. LLC con licencia en Arizona, totalmente asegurada.",
         "foot_contact": "Contacto", "foot_ind": "A quién servimos", "foot_areas": "Áreas de servicio",
         "luis_role": "Cotizaciones y horarios", "juliete_role": "Dueña",
         "foot_review": "Deje una reseña",
@@ -106,11 +107,11 @@ T = {
 INDUSTRIES = [
     {"slug": "offices", "icon": "office",
      "en": {"name": "Offices", "tile": "Workstations, conference rooms, lobbies and break rooms kept clean and presentable.",
-            "h1": "Office cleaning in the West Valley & north Phoenix",
+            "h1": "Office cleaning in Phoenix & surrounding areas",
             "intro": "Your office is the first thing clients and new hires see. We keep desks, meeting rooms, lobbies, kitchens and restrooms clean on a schedule that never interrupts your team.",
             "items": ["Desks, counters and surfaces dusted and wiped", "Conference rooms and lobbies reset", "Kitchens and break rooms cleaned", "Restrooms sanitized and restocked", "Carpets vacuumed and hard floors mopped", "Trash and recycling removed every visit"]},
      "es": {"name": "Oficinas", "tile": "Escritorios, salas de juntas, recepciones y comedores limpios y presentables.",
-            "h1": "Limpieza de oficinas en el West Valley y el norte de Phoenix",
+            "h1": "Limpieza de oficinas en Phoenix y sus alrededores",
             "intro": "Su oficina es lo primero que ven sus clientes y nuevos empleados. Mantenemos escritorios, salas de juntas, recepciones, cocinas y baños limpios, con un horario que nunca interrumpe a su equipo.",
             "items": ["Escritorios, mostradores y superficies sin polvo", "Salas de juntas y recepciones ordenadas", "Cocinas y comedores limpios", "Baños desinfectados y con suministros", "Alfombras aspiradas y pisos trapeados", "Basura y reciclaje retirados en cada visita"]}},
     {"slug": "government", "icon": "gov",
@@ -122,31 +123,22 @@ INDUSTRIES = [
             "h1": "Limpieza para oficinas de gobierno y del estado",
             "intro": "Las oficinas públicas reciben visitantes todo el día y necesitan un contratista que cumpla siempre. MG ya limpia oficinas financiadas por el estado, con equipos constantes, listas de tareas claras y los documentos que piden los departamentos de compras.",
             "items": ["Recepciones, salas de espera y mostradores", "Oficinas, cubículos y salas de juntas", "Baños desinfectados y con suministros", "Puntos de contacto desinfectados a diario", "Cuidado de pisos en áreas de mucho tráfico", "Certificado de seguro disponible a solicitud"]}},
-    {"slug": "enterprise", "icon": "enterprise",
-     "en": {"name": "Enterprise sites", "tile": "Consistent standards across larger campuses and multi-area facilities.",
-            "h1": "Janitorial service for enterprise & corporate sites",
-            "intro": "Larger sites need the same standard in every room, every visit. We build a cleaning plan for each area of your facility and keep the same crew on it, so quality stays steady as you grow.",
-            "items": ["Area-by-area cleaning plan for your site", "Offices, training rooms and common areas", "Restrooms and locker rooms", "Break rooms and kitchens", "Floor care across carpet, tile and sealed concrete", "Day crews or after-hours service"]},
-     "es": {"name": "Sitios corporativos", "tile": "El mismo estándar en instalaciones grandes y de varias áreas.",
-            "h1": "Servicio de limpieza para sitios corporativos y empresariales",
-            "intro": "Los sitios grandes necesitan el mismo estándar en cada cuarto y en cada visita. Hacemos un plan de limpieza para cada área de sus instalaciones y mantenemos al mismo equipo, para que la calidad no cambie mientras usted crece.",
-            "items": ["Plan de limpieza por área", "Oficinas, salas de capacitación y áreas comunes", "Baños y vestidores", "Comedores y cocinas", "Cuidado de alfombra, loseta y concreto sellado", "Equipos de día o servicio fuera de horario"]}},
     {"slug": "medical", "icon": "clinic",
      "en": {"name": "Medical clinics", "tile": "Careful disinfection of waiting rooms, exam rooms and high-touch surfaces.",
-            "h1": "Medical clinic cleaning in the West Valley & north Phoenix",
+            "h1": "Medical clinic cleaning in Phoenix & surrounding areas",
             "intro": "Patients notice a clean clinic, and your staff depend on it. We disinfect waiting rooms, exam rooms and high-touch surfaces with care, after hours or between shifts.",
             "items": ["Waiting rooms and front desks", "Exam rooms cleaned and surfaces disinfected", "High-touch points: handles, rails, counters, switches", "Restrooms sanitized and restocked", "Floors cleaned and mopped", "Trash removed and liners replaced"]},
      "es": {"name": "Clínicas médicas", "tile": "Desinfección cuidadosa de salas de espera, consultorios y superficies de contacto.",
-            "h1": "Limpieza de clínicas médicas en el West Valley y el norte de Phoenix",
+            "h1": "Limpieza de clínicas médicas en Phoenix y sus alrededores",
             "intro": "Los pacientes notan una clínica limpia y su personal depende de ella. Desinfectamos salas de espera, consultorios y superficies de contacto con cuidado, fuera de horario o entre turnos.",
             "items": ["Salas de espera y recepción", "Consultorios limpios y superficies desinfectadas", "Puntos de contacto: manijas, barandales, mostradores, apagadores", "Baños desinfectados y con suministros", "Pisos limpios y trapeados", "Basura retirada y bolsas reemplazadas"]}},
     {"slug": "warehouses", "icon": "warehouse",
      "en": {"name": "Warehouses", "tile": "Offices, restrooms, break areas and floors in busy industrial spaces.",
-            "h1": "Warehouse cleaning in the West Valley",
+            "h1": "Warehouse cleaning in Phoenix & surrounding areas",
             "intro": "Busy warehouses need clean offices, restrooms and break areas for the people who keep things moving. We work around your shifts so your operation never slows down.",
             "items": ["Warehouse offices and shipping desks", "Restrooms and locker rooms", "Break rooms and lunch areas", "Sweeping and floor care in work areas", "Trash and recycling removal", "Schedules that fit around your shifts"]},
      "es": {"name": "Almacenes", "tile": "Oficinas, baños, áreas de descanso y pisos en espacios industriales.",
-            "h1": "Limpieza de almacenes en el West Valley",
+            "h1": "Limpieza de almacenes en Phoenix y sus alrededores",
             "intro": "Los almacenes con mucho movimiento necesitan oficinas, baños y áreas de descanso limpias para su gente. Trabajamos según sus turnos para que su operación nunca se detenga.",
             "items": ["Oficinas del almacén y escritorios de envíos", "Baños y vestidores", "Comedores y áreas de descanso", "Barrido y cuidado de pisos en áreas de trabajo", "Retiro de basura y reciclaje", "Horarios que se ajustan a sus turnos"]}},
 ]
@@ -155,6 +147,9 @@ INDUSTRIES = [
 # Cities
 # --------------------------------------------------------------------------
 CITIES = [
+    {"slug": "phoenix", "name": "Phoenix",
+     "en": "From downtown and midtown to north Phoenix and Deer Valley, we clean offices, clinics and government buildings across the city on day or night schedules.",
+     "es": "Desde el centro y midtown hasta el norte de Phoenix y Deer Valley, limpiamos oficinas, clínicas y edificios de gobierno en toda la ciudad, con horarios de día o de noche."},
     {"slug": "glendale", "name": "Glendale",
      "en": "From offices along the Loop 101 corridor to clinics and public buildings across the city, we clean Glendale workplaces on day or night schedules.",
      "es": "Desde oficinas en el corredor de la Loop 101 hasta clínicas y edificios públicos en toda la ciudad, limpiamos lugares de trabajo en Glendale con horarios de día o de noche."},
@@ -179,10 +174,6 @@ CITIES = [
     {"slug": "buckeye", "name": "Buckeye",
      "en": "Buckeye is growing fast, with new offices, schools and industrial sites. We help new and established businesses start clean and stay clean.",
      "es": "Buckeye está creciendo rápido, con nuevas oficinas, escuelas y sitios industriales. Ayudamos a negocios nuevos y establecidos a empezar limpios y mantenerse así."},
-    {"slug": "north-phoenix", "name": "North Phoenix",
-     "es_name": "Norte de Phoenix",
-     "en": "From the I-17 corridor to Deer Valley, we clean north Phoenix offices, clinics and government buildings on day or night schedules.",
-     "es": "Desde el corredor de la I-17 hasta Deer Valley, limpiamos oficinas, clínicas y edificios de gobierno en el norte de Phoenix con horarios de día o de noche."},
 ]
 
 
@@ -382,10 +373,10 @@ def scripts(root, reviews=False):
 # --------------------------------------------------------------------------
 HOME = {
     "en": {
-        "title": "M.G Corporate Cleaning Services | Commercial Cleaning in the West Valley & North Phoenix",
-        "desc": "Commercial cleaning for offices, government offices, medical clinics, enterprise sites and warehouses across the West Valley and north Phoenix. Insured, day and night crews, free walkthrough.",
+        "title": "M.G Corporate Cleaning Services | Commercial Cleaning in Phoenix & Surrounding Areas",
+        "desc": "Commercial cleaning for offices, government offices, medical clinics and warehouses across Phoenix and surrounding areas. Insured, day and night crews, free walkthrough.",
         "eyebrow": "Offices · Clinics · Government · Warehouses",
-        "h1": "Commercial cleaning for the West Valley <em>&amp; north Phoenix.</em>",
+        "h1": "Commercial cleaning across Phoenix <em>&amp; surrounding areas.</em>",
         "lead": "From government offices to medical clinics and warehouses, our crews keep your building clean, safe and ready for business, on a schedule that never gets in your way.",
         "checks": ["Free on-site walkthrough", "Written quote within 48 hours", "Day or night crews, 3 to 5 visits a week or more", "The same crew in your building every visit"],
         "call_small": "Prefer to talk? Call us",
@@ -396,8 +387,8 @@ HOME = {
         "team_btn": "Book a Free Walkthrough",
         "ind_eyebrow": "Who We Serve",
         "ind_h": "Cleaning programs for the buildings that keep the Valley running",
-        "ind_p": "Each facility type has its own standards. We plan your service around yours.",
-        "learn": "Learn more",
+        "ind_p": "Each type of building has its own standards. Pick yours to see how we clean it.",
+        "learn": "See what's included",
         "svc_eyebrow": "What We Do",
         "svc_h": "Everything your building needs, on one schedule",
         "services": [("spray", "Janitorial & office cleaning", "Dusting, surfaces, desks, glass and common areas cleaned on every visit."),
@@ -427,23 +418,23 @@ HOME = {
         "coi_subject": "Certificate of insurance request",
         "cap_subject": "Capability statement request",
         "areas_eyebrow": "Areas We Serve",
-        "areas_h": "Local crews across the West Valley and north Phoenix",
+        "areas_h": "Local crews across Phoenix and surrounding areas",
         "areas_p": "Not sure if you are in range? Just ask.",
         "rev_eyebrow": "Reviews", "rev_h": "What our clients say", "rev_p": "We'd love to hear about your experience.",
         "rev_btn": "★ Leave a Review",
         "faq_eyebrow": "FAQ", "faq_h": "Common questions",
         "faq": [("Do you clean after business hours?", "Yes. We offer both day and night crews, so you can choose what works for your team."),
                 ("Are you licensed and insured?", "Yes. M.G Corporate Cleaning Services is a licensed Arizona LLC with general liability and workers' compensation insurance. We are happy to provide a certificate of insurance."),
-                ("What types of buildings do you clean?", "Offices, government and state-funded offices, enterprise sites, medical clinics and warehouses."),
+                ("What types of buildings do you clean?", "Offices of every size, government and state-funded offices, medical clinics and warehouses."),
                 ("How fast will I get a quote?", "After your free walkthrough, you will receive a written quote within 48 hours."),
                 ("Do you speak Spanish?", "Yes. Our team is bilingual, so you can talk to us in English or Spanish."),
-                ("Where do you work?", "We serve the West Valley and north Phoenix, including Glendale, Peoria, Surprise, Goodyear, Avondale, Tolleson, Litchfield Park and Buckeye.")],
+                ("Where do you work?", "We serve Phoenix and surrounding areas, including Glendale, Peoria, Surprise, Goodyear, Avondale, Tolleson, Litchfield Park and Buckeye.")],
     },
     "es": {
-        "title": "M.G Corporate Cleaning Services | Limpieza Comercial en el West Valley y el Norte de Phoenix",
-        "desc": "Limpieza comercial para oficinas, oficinas de gobierno, clínicas médicas, sitios corporativos y almacenes en el West Valley y el norte de Phoenix. Asegurados, equipos de día y noche, visita gratuita.",
+        "title": "M.G Corporate Cleaning Services | Limpieza Comercial en Phoenix y sus Alrededores",
+        "desc": "Limpieza comercial para oficinas, oficinas de gobierno, clínicas médicas y almacenes en Phoenix y sus alrededores. Asegurados, equipos de día y noche, visita gratuita.",
         "eyebrow": "Oficinas · Clínicas · Gobierno · Almacenes",
-        "h1": "Limpieza comercial en el West Valley <em>y el norte de Phoenix.</em>",
+        "h1": "Limpieza comercial en Phoenix <em>y sus alrededores.</em>",
         "lead": "Desde oficinas de gobierno hasta clínicas médicas y almacenes, nuestros equipos mantienen su edificio limpio, seguro y listo para trabajar, con un horario que nunca le estorba.",
         "checks": ["Visita gratuita a sus instalaciones", "Cotización por escrito en 48 horas", "Equipos de día o de noche, de 3 a 5 visitas por semana o más", "El mismo equipo en su edificio en cada visita"],
         "call_small": "¿Prefiere hablar? Llámenos",
@@ -454,8 +445,8 @@ HOME = {
         "team_btn": "Agendar Visita Gratuita",
         "ind_eyebrow": "A Quién Servimos",
         "ind_h": "Programas de limpieza para los edificios que mueven al Valle",
-        "ind_p": "Cada tipo de instalación tiene sus propios estándares. Planeamos el servicio según los suyos.",
-        "learn": "Ver más",
+        "ind_p": "Cada tipo de edificio tiene sus propios estándares. Elija el suyo para ver cómo lo limpiamos.",
+        "learn": "Ver qué incluye",
         "svc_eyebrow": "Lo Que Hacemos",
         "svc_h": "Todo lo que su edificio necesita, en un solo horario",
         "services": [("spray", "Limpieza de oficinas y conserjería", "Polvo, superficies, escritorios, vidrios y áreas comunes limpios en cada visita."),
@@ -485,17 +476,17 @@ HOME = {
         "coi_subject": "Solicitud de certificado de seguro",
         "cap_subject": "Solicitud de declaración de capacidades",
         "areas_eyebrow": "Áreas de Servicio",
-        "areas_h": "Equipos locales en el West Valley y el norte de Phoenix",
+        "areas_h": "Equipos locales en Phoenix y sus alrededores",
         "areas_p": "¿No sabe si estamos cerca? Pregúntenos.",
         "rev_eyebrow": "Reseñas", "rev_h": "Lo que dicen nuestros clientes", "rev_p": "Nos encantaría conocer su experiencia.",
         "rev_btn": "★ Dejar una Reseña",
         "faq_eyebrow": "Preguntas", "faq_h": "Preguntas frecuentes",
         "faq": [("¿Limpian fuera del horario de trabajo?", "Sí. Tenemos equipos de día y de noche, para que elija lo que mejor le funcione a su equipo."),
                 ("¿Tienen licencia y seguro?", "Sí. M.G Corporate Cleaning Services es una LLC con licencia en Arizona, con seguro de responsabilidad civil y de compensación laboral. Con gusto le enviamos un certificado de seguro."),
-                ("¿Qué tipos de edificios limpian?", "Oficinas, oficinas de gobierno y del estado, sitios corporativos, clínicas médicas y almacenes."),
+                ("¿Qué tipos de edificios limpian?", "Oficinas de todos los tamaños, oficinas de gobierno y del estado, clínicas médicas y almacenes."),
                 ("¿Qué tan rápido recibo una cotización?", "Después de la visita gratuita, recibirá una cotización por escrito en 48 horas."),
                 ("¿Hablan español?", "Sí. Nuestro equipo es bilingüe, así que puede hablar con nosotros en inglés o en español."),
-                ("¿Dónde trabajan?", "Servimos el West Valley y el norte de Phoenix, incluyendo Glendale, Peoria, Surprise, Goodyear, Avondale, Tolleson, Litchfield Park y Buckeye.")],
+                ("¿Dónde trabajan?", "Servimos Phoenix y sus alrededores, incluyendo Glendale, Peoria, Surprise, Goodyear, Avondale, Tolleson, Litchfield Park y Buckeye.")],
     },
 }
 
@@ -505,16 +496,29 @@ def mailto(subject):
     return f"mailto:{EMAIL}?subject={quote(subject)}"
 
 
+def show_tab(i, n, lang):
+    on = n == 0
+    return (f'<button type="button" class="show-tab{" is-active" if on else ""}" role="tab" id="tab-{i["slug"]}" '
+            f'aria-controls="panel-{i["slug"]}" aria-selected="{"true" if on else "false"}" tabindex="{0 if on else -1}">'
+            f'{ic(i["icon"])}<span>{i[lang]["name"]}</span></button>')
+
+
+def show_panel(i, n, lang, root, learn):
+    c = i[lang]
+    ticks = "".join(f"<li>{ic('check')}{x}</li>" for x in c["items"][:3])
+    return (f'<div class="show-panel{" is-active" if n == 0 else ""}" role="tabpanel" id="panel-{i["slug"]}" aria-labelledby="tab-{i["slug"]}">'
+            f'{SCENES[i["slug"]]}<div class="show-copy"><h3>{c["name"]}</h3><p>{c["intro"]}</p><ul class="ticks">{ticks}</ul>'
+            f'<a class="btn" href="{ind_href(lang, i["slug"], root)}">{learn} {ic("arrow")}</a></div></div>')
+
+
 def build_home(lang):
     h, t = HOME[lang], T[lang]
     path = "index.html"
     root = "" if lang == "en" else "../"
     checks = "".join(f"<li>{ic('check')}{c}</li>" for c in h["checks"])
     ticks = "".join(f"<li>{ic('check')}{c}</li>" for c in h["team_ticks"])
-    inds = "".join(
-        f'<a class="industry" href="{ind_href(lang, i["slug"], root)}"><span class="ic-wrap">{ic(i["icon"])}</span>'
-        f'<h3>{i[lang]["name"]}</h3><p>{i[lang]["tile"]}</p><span class="more">{h["learn"]} {ic("arrow")}</span></a>'
-        for i in INDUSTRIES)
+    tabs = "".join(show_tab(i, n, lang) for n, i in enumerate(INDUSTRIES))
+    panels = "".join(show_panel(i, n, lang, root, h["learn"]) for n, i in enumerate(INDUSTRIES))
     svcs = "".join(f'<article class="card"><span class="ic-wrap">{ic(i)}</span><h3>{a}</h3><p>{b}</p></article>' for i, a, b in h["services"])
     why = "".join(f'<div class="feature"><h3>{a}</h3><p>{b}</p></div>' for a, b in h["why"])
     steps = "".join(f"<li><span>{n}</span><h3>{a}</h3><p>{b}</p></li>" for n, (a, b) in enumerate(h["steps"], 1))
@@ -563,7 +567,10 @@ def build_home(lang):
         <h2>{h['ind_h']}</h2>
         <p>{h['ind_p']}</p>
       </div>
-      <div class="industry-grid">{inds}</div>
+      <div class="showcase">
+        <div class="show-tabs" role="tablist" aria-label="{h['ind_eyebrow']}">{tabs}</div>
+        <div class="show-stage">{panels}</div>
+      </div>
     </div>
   </section>
 
@@ -651,7 +658,7 @@ def crumbs(lang, root, label):
     return f'<nav class="crumbs" aria-label="Breadcrumb"><a href="{home}">{T[lang]["home"]}</a> <span>/</span> {label}</nav>'
 
 
-def sub_page(lang, path, title, desc, crumb, eyebrow, h1, intro, items, related_title, related, city=None, facility=None):
+def sub_page(lang, path, title, desc, crumb, eyebrow, h1, intro, items, related_title, related, city=None, facility=None, scene=None):
     t = T[lang]
     root = "../" if lang == "en" else "../../"
     inc = "".join(f"<li>{ic('check')}{x}</li>" for x in items)
@@ -659,8 +666,8 @@ def sub_page(lang, path, title, desc, crumb, eyebrow, h1, intro, items, related_
     rel = "".join(f'<a href="{href}">{label}</a>' for href, label in related)
     body = f"""{header(lang, path, root, False)}
 <main id="top">
-  <section class="hero hero-sub">
-    {SKYLINE}
+  <section class="hero hero-sub{' has-scene' if scene else ''}">
+    {SCENES[scene] if scene else SKYLINE}
     <div class="container hero-inner">
       <div class="hero-copy">
         {crumbs(lang, root, crumb)}
@@ -710,17 +717,17 @@ def build_industry(lang, ind):
     root = "../" if lang == "en" else "../../"
     path = f"industries/{ind['slug']}.html"
     if lang == "en":
-        title = f"{c['name']} Cleaning | West Valley & North Phoenix | M.G Corporate Cleaning"
+        title = f"{c['name']} Cleaning | Phoenix & Surrounding Areas | M.G Corporate Cleaning"
         eyebrow = "Who we serve"
     else:
-        title = f"Limpieza de {c['name']} | West Valley y Norte de Phoenix | M.G Corporate Cleaning"
+        title = f"Limpieza de {c['name']} | Phoenix y Alrededores | M.G Corporate Cleaning"
         eyebrow = "A quién servimos"
     desc = c["intro"][:155].rsplit(" ", 1)[0] + "…"
     related = [(ind_href(lang, o["slug"], root), o[lang]["name"]) for o in INDUSTRIES if o is not ind]
     related += [(area_href(lang, x["slug"], root), city_name(x, lang)) for x in CITIES]
     fac = INDUSTRIES.index(ind)
     return path, sub_page(lang, path, title, desc, c["name"], eyebrow, c["h1"], c["intro"], c["items"],
-                          T[lang]["more_ind"], related, facility=fac)
+                          T[lang]["more_ind"], related, facility=fac, scene=ind["slug"])
 
 
 def build_city(lang, city):
@@ -728,28 +735,27 @@ def build_city(lang, city):
     path = f"areas/{city['slug']}.html"
     name = city_name(city, lang)
     if lang == "en":
-        is_np = city["slug"] == "north-phoenix"
-        where = "north Phoenix" if is_np else f"{name}, AZ"
+        where = f"{name}, AZ"
         title = f"Commercial Cleaning in {where} | Office & Janitorial | M.G Corporate Cleaning"
         h1 = f"Commercial cleaning in {where}"
         intro = city["en"] + " Free walkthrough and a written quote within 48 hours."
         eyebrow = "Areas we serve"
         items = ["Office and janitorial cleaning", "Government and state-funded offices", "Medical clinics and practices",
-                 "Enterprise and corporate sites", "Warehouses and distribution centers", "Day, night and weekend schedules"]
+                 "Warehouses and distribution centers", "Day, night and weekend schedules"]
         desc = f"Commercial and office cleaning in {where}. Insured, day and night crews, free walkthrough and quote in 48 hours."
     else:
-        where = "el norte de Phoenix" if city["slug"] == "north-phoenix" else f"{name}, AZ"
+        where = f"{name}, AZ"
         title = f"Limpieza Comercial en {where} | Oficinas y Conserjería | M.G Corporate Cleaning"
         h1 = f"Limpieza comercial en {where}"
         intro = city["es"] + " Visita gratuita y cotización por escrito en 48 horas."
         eyebrow = "Áreas de servicio"
         items = ["Limpieza de oficinas y conserjería", "Oficinas de gobierno y del estado", "Clínicas y consultorios médicos",
-                 "Sitios corporativos y empresariales", "Almacenes y centros de distribución", "Horarios de día, de noche y fines de semana"]
+                 "Almacenes y centros de distribución", "Horarios de día, de noche y fines de semana"]
         desc = f"Limpieza comercial y de oficinas en {where}. Asegurados, equipos de día y noche, visita gratuita y cotización en 48 horas."
     related = [(area_href(lang, o["slug"], root), city_name(o, lang)) for o in CITIES if o is not city]
     related += [(ind_href(lang, i["slug"], root), i[lang]["name"]) for i in INDUSTRIES]
     return path, sub_page(lang, path, title, desc, name, eyebrow, h1, intro, items,
-                          T[lang]["more_areas"], related, city=None if city["slug"] == "north-phoenix" else name)
+                          T[lang]["more_areas"], related, city=name)
 
 
 # --------------------------------------------------------------------------
