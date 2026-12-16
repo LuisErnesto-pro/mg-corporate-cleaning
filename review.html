@@ -4,9 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Leave a Review | M.G Corporate Cleaning Services</title>
-  <meta name="robots" content="noindex">
+  <meta name="description" content="Tell us about your experience with M.G Corporate Cleaning Services.">
+  <link rel="canonical" href="https://luisernesto-pro.github.io/mg-corporate-cleaning/review.html">
+  <link rel="alternate" hreflang="en" href="https://luisernesto-pro.github.io/mg-corporate-cleaning/review.html">
+  <link rel="alternate" hreflang="es" href="https://luisernesto-pro.github.io/mg-corporate-cleaning/es/review.html">
+  <link rel="alternate" hreflang="x-default" href="https://luisernesto-pro.github.io/mg-corporate-cleaning/review.html">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#16244b">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Leave a Review | M.G Corporate Cleaning Services">
+  <meta property="og:description" content="Tell us about your experience with M.G Corporate Cleaning Services.">
+  <meta property="og:locale" content="en_US">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="review-page">
@@ -16,11 +25,14 @@
       <span class="logo-mark">MG</span>
       <span class="logo-text">M.G Corporate Cleaning<small>Services</small></span>
     </a>
-    <a href="index.html" class="btn btn-small">Back to site</a>
+    <div class="nav-right nav-right-show">
+      <a href="es/review.html" class="lang-switch" aria-label="Ver el sitio en español">ES</a>
+      <a href="index.html" class="btn btn-small">Back to site</a>
+    </div>
   </div>
 </header>
 
-<main class="section section-tint">
+<main class="section section-tint review-main">
   <div class="container narrow">
     <div class="section-head">
       <p class="eyebrow">Your Feedback</p>
@@ -30,13 +42,7 @@
     <form id="review-form" class="form" novalidate>
       <fieldset class="stars-field">
         <legend>Your rating</legend>
-        <div class="stars">
-          <input type="radio" name="rating" id="s5" value="5"><label for="s5" title="5 stars">★</label>
-          <input type="radio" name="rating" id="s4" value="4"><label for="s4" title="4 stars">★</label>
-          <input type="radio" name="rating" id="s3" value="3"><label for="s3" title="3 stars">★</label>
-          <input type="radio" name="rating" id="s2" value="2"><label for="s2" title="2 stars">★</label>
-          <input type="radio" name="rating" id="s1" value="1"><label for="s1" title="1 star">★</label>
-        </div>
+        <div class="stars"><input type="radio" name="rating" id="s5" value="5"><label for="s5" title="5">★</label><input type="radio" name="rating" id="s4" value="4"><label for="s4" title="4">★</label><input type="radio" name="rating" id="s3" value="3"><label for="s3" title="3">★</label><input type="radio" name="rating" id="s2" value="2"><label for="s2" title="2">★</label><input type="radio" name="rating" id="s1" value="1"><label for="s1" title="1">★</label></div>
       </fieldset>
       <label>Your name<input name="name" required autocomplete="name"></label>
       <label><span>Company <span class="opt">(optional)</span></span><input name="company" autocomplete="organization"></label>
@@ -56,56 +62,6 @@
   </div>
 </footer>
 
-<script>
-document.getElementById('year').textContent = new Date().getFullYear();
-// HOW REVIEWS REACH YOU
-// Submissions are delivered straight to TO_EMAIL through FormSubmit (free, no account).
-// The very first submission sends a one-time "Activate form" email to TO_EMAIL:
-// click it, and every review after that lands in your inbox automatically.
-// If delivery ever fails, the client's email app opens with the review ready to send.
-const TO_EMAIL = 'info@mgcorporatecleaning.com';
-const form = document.getElementById('review-form');
-form.addEventListener('submit', async e => {
-  e.preventDefault();
-  const f = e.target, note = document.getElementById('review-note'), btn = f.querySelector('button[type=submit]');
-  const rating = f.rating.value;
-  if (!rating || !f.name.value.trim() || !f.text.value.trim()) {
-    note.textContent = 'Please choose a star rating and fill in your name and review.';
-    note.className = 'form-note error';
-    return;
-  }
-  if (f._honey.value) return; // spam bot
-  const data = {
-    Rating: `${rating}/5`,
-    Name: f.name.value.trim(),
-    Company: f.company.value.trim(),
-    'OK to publish on website': f.permission.checked ? 'YES' : 'NO',
-    Review: f.text.value.trim(),
-    _subject: `New ${rating}-star review from ${f.name.value.trim()}`,
-    _template: 'table',
-    _captcha: 'false'
-  };
-  btn.disabled = true;
-  note.textContent = 'Sending your review...';
-  note.className = 'form-note';
-  try {
-    const res = await fetch(`https://formsubmit.co/ajax/${TO_EMAIL}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(data)
-    });
-    const out = await res.json().catch(() => ({}));
-    if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || res.status);
-    form.innerHTML = '<p class="form-note" role="status" style="font-size:1.15rem">Thank you! Your review was sent. We really appreciate you taking the time.</p>';
-  } catch (err) {
-    // Fallback: open the client's email app with the review filled in.
-    const body = Object.entries(data).filter(([k]) => !k.startsWith('_')).map(([k, v]) => `${k}: ${v}`).join('\n');
-    location.href = `mailto:${TO_EMAIL}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(body)}`;
-    note.textContent = 'Your email app should open with your review ready. Just press send. Thank you!';
-    note.className = 'form-note';
-    btn.disabled = false;
-  }
-});
-</script>
+<script src="script.js"></script>
 </body>
 </html>

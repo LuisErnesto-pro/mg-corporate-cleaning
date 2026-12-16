@@ -1,0 +1,29 @@
+<svg viewBox="0 0 520 420" class="office-art">
+          <rect width="520" height="420" rx="22" fill="#eef1f8"/>
+          <rect x="40" y="36" width="250" height="190" rx="10" fill="#16244b"/>
+          <rect x="52" y="48" width="226" height="166" rx="6" fill="#f7c9a8"/>
+          <circle cx="210" cy="112" r="26" fill="#e27434"/>
+          <path d="M52 214V160h22v-30h18v84h14v-60h26v60h12v-40h20v40h14v-70h24v70h16v-48h22v48h18v-26h16v26z" fill="#1b2c5a"/>
+          <rect x="163" y="48" width="4" height="166" fill="#16244b"/>
+          <rect x="52" y="129" width="226" height="4" fill="#16244b"/>
+          <rect x="330" y="60" width="150" height="16" rx="4" fill="#c9d2e6"/>
+          <rect x="330" y="92" width="110" height="16" rx="4" fill="#c9d2e6"/>
+          <rect x="0" y="300" width="520" height="120" fill="#dfe5f1"/>
+          <rect x="0" y="296" width="520" height="8" fill="#c9d2e6"/>
+          <rect x="120" y="250" width="290" height="14" rx="4" fill="#16244b"/>
+          <rect x="136" y="264" width="12" height="96" fill="#16244b"/>
+          <rect x="382" y="264" width="12" height="96" fill="#16244b"/>
+          <rect x="300" y="166" width="96" height="66" rx="6" fill="#1b2c5a"/>
+          <rect x="306" y="172" width="84" height="54" rx="3" fill="#8fa3cf"/>
+          <rect x="340" y="232" width="16" height="18" fill="#1b2c5a"/>
+          <rect x="322" y="246" width="52" height="5" rx="2" fill="#1b2c5a"/>
+          <rect x="170" y="236" width="72" height="14" rx="3" fill="#e27434"/>
+          <rect x="176" y="224" width="60" height="12" rx="3" fill="#f0a070"/>
+          <path d="M440 360c0-40 10-64 26-82" stroke="#2f7a4f" stroke-width="5" fill="none"/>
+          <ellipse cx="452" cy="270" rx="18" ry="34" fill="#3c9a63" transform="rotate(-20 452 270)"/>
+          <ellipse cx="480" cy="298" rx="14" ry="28" fill="#2f7a4f" transform="rotate(35 480 298)"/>
+          <ellipse cx="430" cy="300" rx="13" ry="26" fill="#47ad72" transform="rotate(-50 430 300)"/>
+          <path d="M424 330h52l-8 48h-36z" fill="#e27434"/>
+          <g fill="#e27434"><path d="M90 300l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/><path d="M470 140l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/></g>
+          <g fill="#16244b"><path d="M260 340l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>
+        </svg>
