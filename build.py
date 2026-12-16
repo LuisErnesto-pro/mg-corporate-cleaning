@@ -5,6 +5,7 @@ Edit the text in this file (or in partials/), then run:  python3 build.py
 It rewrites index.html, review.html, industries/, areas/, es/ and sitemap.xml.
 """
 from pathlib import Path
+import re
 from html import escape
 
 ROOT = Path(__file__).parent
@@ -17,6 +18,21 @@ ICONS = (ROOT / "partials/icons.svg").read_text()
 SKYLINE = (ROOT / "partials/skyline.svg").read_text()
 OFFICE_ART = (ROOT / "partials/office-art.svg").read_text()
 SCENES = {n: (ROOT / f"partials/scene-{n}.svg").read_text() for n in ("offices", "government", "medical", "warehouses")}
+
+
+def scene(name, sfx):
+    """A scene SVG with its internal ids made unique, so it can appear more than once on a page."""
+    svg = SCENES[name]
+    for i in re.findall(r'id="([a-z]+)"', svg):
+        svg = svg.replace(f'id="{i}"', f'id="{i}-{sfx}"').replace(f"url(#{i})", f"url(#{i}-{sfx})")
+    return svg
+
+
+def hero_scenes(active=None):
+    """All building scenes stacked behind the hero; the form's facility choice picks which one shows."""
+    return '<div class="hero-scenes" aria-hidden="true">' + "".join(
+        f'<div class="hero-scene{" is-on" if n == active else ""}" data-scene="{n}">{scene(i["slug"], "h")}</div>'
+        for n, i in enumerate(INDUSTRIES)) + "</div>"
 
 
 def ic(name):
@@ -391,11 +407,11 @@ HOME = {
         "learn": "See what's included",
         "svc_eyebrow": "What We Do",
         "svc_h": "Everything your building needs, on one schedule",
-        "services": [("spray", "Janitorial & office cleaning", "Dusting, surfaces, desks, glass and common areas cleaned on every visit."),
+        "services": [("spray", "Janitorial & office cleaning", "Dusting, surfaces, desks, glass, common areas, trash and recycling on every visit."),
                      ("restroom", "Restrooms & restocking", "Restrooms sanitized and supplies restocked so they are always ready."),
                      ("floor", "Floor care", "Vacuuming, sweeping and mopping for carpet, tile and hard floors."),
                      ("shield", "Disinfection of high-touch points", "Door handles, switches, counters and shared equipment disinfected."),
-                     ("trash", "Trash & recycling", "Bins emptied, liners replaced and waste taken out every visit."),
+                     ("move", "Move-in & move-out cleaning", "Offices and suites cleaned top to bottom before you move in or after you move out."),
                      ("calendar", "Custom schedules", "Daily, 3 to 5 times a week, or the plan that fits your building.")],
         "why_eyebrow": "Why Choose MG",
         "why_h": "Professional standards. Personal service.",
@@ -426,6 +442,7 @@ HOME = {
         "faq": [("Do you clean after business hours?", "Yes. We offer both day and night crews, so you can choose what works for your team."),
                 ("Are you licensed and insured?", "Yes. M.G Corporate Cleaning Services is a licensed Arizona LLC with general liability and workers' compensation insurance. We are happy to provide a certificate of insurance."),
                 ("What types of buildings do you clean?", "Offices of every size, government and state-funded offices, medical clinics and warehouses."),
+                ("Do you do move-in and move-out cleaning?", "Yes. We clean offices and suites from top to bottom before you move in or after you move out, so the space is ready for the next tenant or your first day."),
                 ("How fast will I get a quote?", "After your free walkthrough, you will receive a written quote within 48 hours."),
                 ("Do you speak Spanish?", "Yes. Our team is bilingual, so you can talk to us in English or Spanish."),
                 ("Where do you work?", "We serve Phoenix and surrounding areas, including Glendale, Peoria, Surprise, Goodyear, Avondale, Tolleson, Litchfield Park and Buckeye.")],
@@ -449,11 +466,11 @@ HOME = {
         "learn": "Ver qué incluye",
         "svc_eyebrow": "Lo Que Hacemos",
         "svc_h": "Todo lo que su edificio necesita, en un solo horario",
-        "services": [("spray", "Limpieza de oficinas y conserjería", "Polvo, superficies, escritorios, vidrios y áreas comunes limpios en cada visita."),
+        "services": [("spray", "Limpieza de oficinas y conserjería", "Polvo, superficies, escritorios, vidrios, áreas comunes, basura y reciclaje en cada visita."),
                      ("restroom", "Baños y suministros", "Baños desinfectados y suministros repuestos para que siempre estén listos."),
                      ("floor", "Cuidado de pisos", "Aspirado, barrido y trapeado de alfombra, loseta y pisos duros."),
                      ("shield", "Desinfección de puntos de contacto", "Manijas, apagadores, mostradores y equipo compartido desinfectados."),
-                     ("trash", "Basura y reciclaje", "Botes vaciados, bolsas nuevas y basura retirada en cada visita."),
+                     ("move", "Limpieza de mudanza (entrada y salida)", "Oficinas y locales limpios de arriba a abajo antes de mudarse o después de salir."),
                      ("calendar", "Horarios a su medida", "Diario, de 3 a 5 veces por semana, o el plan que le funcione a su edificio.")],
         "why_eyebrow": "Por Qué MG",
         "why_h": "Estándares profesionales. Servicio personal.",
@@ -484,6 +501,7 @@ HOME = {
         "faq": [("¿Limpian fuera del horario de trabajo?", "Sí. Tenemos equipos de día y de noche, para que elija lo que mejor le funcione a su equipo."),
                 ("¿Tienen licencia y seguro?", "Sí. M.G Corporate Cleaning Services es una LLC con licencia en Arizona, con seguro de responsabilidad civil y de compensación laboral. Con gusto le enviamos un certificado de seguro."),
                 ("¿Qué tipos de edificios limpian?", "Oficinas de todos los tamaños, oficinas de gobierno y del estado, clínicas médicas y almacenes."),
+                ("¿Hacen limpieza de mudanza?", "Sí. Limpiamos oficinas y locales de arriba a abajo antes de que se mude o después de que salga, para que el espacio quede listo para el siguiente inquilino o para su primer día."),
                 ("¿Qué tan rápido recibo una cotización?", "Después de la visita gratuita, recibirá una cotización por escrito en 48 horas."),
                 ("¿Hablan español?", "Sí. Nuestro equipo es bilingüe, así que puede hablar con nosotros en inglés o en español."),
                 ("¿Dónde trabajan?", "Servimos Phoenix y sus alrededores, incluyendo Glendale, Peoria, Surprise, Goodyear, Avondale, Tolleson, Litchfield Park y Buckeye.")],
@@ -507,7 +525,7 @@ def show_panel(i, n, lang, root, learn):
     c = i[lang]
     ticks = "".join(f"<li>{ic('check')}{x}</li>" for x in c["items"][:3])
     return (f'<div class="show-panel{" is-active" if n == 0 else ""}" role="tabpanel" id="panel-{i["slug"]}" aria-labelledby="tab-{i["slug"]}">'
-            f'{SCENES[i["slug"]]}<div class="show-copy"><h3>{c["name"]}</h3><p>{c["intro"]}</p><ul class="ticks">{ticks}</ul>'
+            f'{scene(i["slug"], "s")}<div class="show-copy"><h3>{c["name"]}</h3><p>{c["intro"]}</p><ul class="ticks">{ticks}</ul>'
             f'<a class="btn" href="{ind_href(lang, i["slug"], root)}">{learn} {ic("arrow")}</a></div></div>')
 
 
@@ -529,6 +547,7 @@ def build_home(lang):
 <main id="top">
   <section class="hero">
     {SKYLINE}
+    {hero_scenes()}
     <div class="container hero-inner">
       <div class="hero-copy">
         <p class="eyebrow">{h['eyebrow']}</p>
@@ -658,7 +677,7 @@ def crumbs(lang, root, label):
     return f'<nav class="crumbs" aria-label="Breadcrumb"><a href="{home}">{T[lang]["home"]}</a> <span>/</span> {label}</nav>'
 
 
-def sub_page(lang, path, title, desc, crumb, eyebrow, h1, intro, items, related_title, related, city=None, facility=None, scene=None):
+def sub_page(lang, path, title, desc, crumb, eyebrow, h1, intro, items, related_title, related, city=None, facility=None):
     t = T[lang]
     root = "../" if lang == "en" else "../../"
     inc = "".join(f"<li>{ic('check')}{x}</li>" for x in items)
@@ -666,8 +685,9 @@ def sub_page(lang, path, title, desc, crumb, eyebrow, h1, intro, items, related_
     rel = "".join(f'<a href="{href}">{label}</a>' for href, label in related)
     body = f"""{header(lang, path, root, False)}
 <main id="top">
-  <section class="hero hero-sub{' has-scene' if scene else ''}">
-    {SCENES[scene] if scene else SKYLINE}
+  <section class="hero hero-sub{' scene-on' if facility is not None else ''}">
+    {SKYLINE}
+    {hero_scenes(facility)}
     <div class="container hero-inner">
       <div class="hero-copy">
         {crumbs(lang, root, crumb)}
@@ -727,7 +747,7 @@ def build_industry(lang, ind):
     related += [(area_href(lang, x["slug"], root), city_name(x, lang)) for x in CITIES]
     fac = INDUSTRIES.index(ind)
     return path, sub_page(lang, path, title, desc, c["name"], eyebrow, c["h1"], c["intro"], c["items"],
-                          T[lang]["more_ind"], related, facility=fac, scene=ind["slug"])
+                          T[lang]["more_ind"], related, facility=fac)
 
 
 def build_city(lang, city):
@@ -741,7 +761,7 @@ def build_city(lang, city):
         intro = city["en"] + " Free walkthrough and a written quote within 48 hours."
         eyebrow = "Areas we serve"
         items = ["Office and janitorial cleaning", "Government and state-funded offices", "Medical clinics and practices",
-                 "Warehouses and distribution centers", "Day, night and weekend schedules"]
+                 "Warehouses and distribution centers", "Move-in and move-out cleaning", "Day, night and weekend schedules"]
         desc = f"Commercial and office cleaning in {where}. Insured, day and night crews, free walkthrough and quote in 48 hours."
     else:
         where = f"{name}, AZ"
@@ -750,7 +770,7 @@ def build_city(lang, city):
         intro = city["es"] + " Visita gratuita y cotización por escrito en 48 horas."
         eyebrow = "Áreas de servicio"
         items = ["Limpieza de oficinas y conserjería", "Oficinas de gobierno y del estado", "Clínicas y consultorios médicos",
-                 "Almacenes y centros de distribución", "Horarios de día, de noche y fines de semana"]
+                 "Almacenes y centros de distribución", "Limpieza de mudanza (entrada y salida)", "Horarios de día, de noche y fines de semana"]
         desc = f"Limpieza comercial y de oficinas en {where}. Asegurados, equipos de día y noche, visita gratuita y cotización en 48 horas."
     related = [(area_href(lang, o["slug"], root), city_name(o, lang)) for o in CITIES if o is not city]
     related += [(ind_href(lang, i["slug"], root), i[lang]["name"]) for i in INDUSTRIES]

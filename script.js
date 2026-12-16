@@ -172,3 +172,19 @@ if (reviewForm) reviewForm.addEventListener('submit', e => {
     });
   });
 })();
+
+// ---- Hero background follows "Type of facility" in the quote form ----
+(function () {
+  const sel = document.querySelector('#quote-form select[name=facility]');
+  const hero = document.querySelector('.hero');
+  if (!sel || !hero) return;
+  const scenes = [...hero.querySelectorAll('.hero-scene')];
+  const tabs = [...document.querySelectorAll('.show-tab')];
+  sel.addEventListener('change', () => {
+    const n = sel.selectedIndex - 1; // first option is "Choose one"
+    const has = n >= 0 && n < scenes.length;
+    scenes.forEach((s, i) => s.classList.toggle('is-on', has && i === n));
+    hero.classList.toggle('scene-on', has);
+    if (has && tabs[n]) tabs[n].click(); // keep the "Who we serve" switcher in step
+  });
+})();
